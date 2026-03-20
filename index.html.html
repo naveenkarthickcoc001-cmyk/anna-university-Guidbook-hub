@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anna University Resource Hub - Complete Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================
+           GLOBAL STYLES & VARIABLES
+           ======================================== */
+        
+        :root {
+            --primary: #0A0E27;
+            --secondary: #FF6B35;
+            --accent: #4ECDC4;
+            --success: #2ECC71;
+            --danger: #E74C3C;
+            --warning: #F39C12;
+            --info: #3498DB;
+            --background: #F7F7F2;
+            --card-bg: #FFFFFF;
+            --text: #1A1A1A;
+            --text-light: #6B6B6B;
+            --border: #E0E0E0;
+            --sidebar-bg: #FFFFFF;
+            --input-bg: #FAFAFA;
+        }
+        
+        [data-theme="dark"] {
+            --primary: #1E2139;
+            --secondary: #FF6B35;
+            --accent: #4ECDC4;
+            --success: #2ECC71;
+            --danger: #E74C3C;
+            --warning: #F39C12;
+            --info: #3498DB;
+            --background: #0F111A;
+            --card-bg: #1A1D2E;
+            --text: #E8E8E8;
+            --text-light: #B4B4B4;
+            --border: #2A2E3F;
+            --sidebar-bg: #16182A;
+            --input-bg: #252836;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+        
+        /* ========================================
+           ANIMATIONS
+           ======================================== */
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(400px); opacity: 0; }
+        }
+        
+        /* ========================================
+           PAGE CONTAINERS
+           ======================================== */
+        
+        .page {
+            display: none;
+            min-height: 100vh;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* ========================================
+           AUTH PAGE STYLES
+           ======================================== */
+        
+        .auth-page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .theme-toggle {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .theme-toggle:hover {
+            transform: rotate(180deg) scale(1.1);
+        }
+        
+        .auth-container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            border: 2px solid var(--border);
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .logo-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+        
+        .logo p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: var(--background);
+            padding: 0.5rem;
+            border-radius: 12px;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            background: transparent;
+            color: var(--text-light);
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Outfit', sans-serif;
+        }
+        
+        .tab.active {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+        
+        .required {
+            color: var(--danger);
+        }
+        
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            background: var(--input-bg);
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(78,205,196,0.1);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .helper-text {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+        
+        .btn {
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            width: 100%;
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            background: #3DB5AD;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(78,205,196,0.3);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* ========================================
+           DASHBOARD PAGE STYLES
+           ======================================== */
+        
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            width: 280px;
+            background: var(--sidebar-bg);
+            border-right: 2px solid var(--border);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        
+        .dashboard-logo {
+            text-align: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .dashboard-logo-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .dashboard-logo h2 {
+            font-size: 1.3rem;
+            color: var(--text);
+        }
+        
+        .user-profile {
+            background: var(--background);
+            padding: 1rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            width: 24px;
+            height: 24px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+        
+        .user-info h3 {
+            font-size: 1rem;
+            color: var(--text);
+        }
+        
+        .user-info p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        .nav-menu {
+            flex: 1;
+        }
+        
+        .nav-item {
+            padding: 0.875rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .nav-icon {
+            font-size: 1.2rem;
+        }
+        
+        .nav-badge {
+            background: var(--danger);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            color: var(--text);
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            justify-content: center;
+            border-radius: 10px;
+        }
+        
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 2px solid var(--border);
+        }
+        
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+        
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        /* Recommendations */
+        .recommendations {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            color: white;
+        }
+        
+        .recommendations h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .recommendation-list {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+        }
+        
+        .recommendation-card {
+            min-width: 250px;
+            background: rgba(255,255,255,0.2);
+            padding: 1rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .recommendation-card:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-4px);
+        }
+        
+        /* Advanced Filters */
+        .advanced-filters {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            border: 2px solid var(--border);
+            display: none;
+        }
+        
+        .advanced-filters.active {
+            display: block;
+        }
+        
+        .filter-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .filter-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+        
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .filter-tag {
+            padding: 0.5rem 1rem;
+            background: var(--accent);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+        
+        .filter-tag:hover {
+            background: var(--secondary);
+        }
+        
+        /* Resources Grid */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .resource-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+            border-color: var(--accent);
+        }
+        
+        .bookmark-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 36px;
+            height: 36px;
+            background: var(--background);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .bookmark-btn:hover, .bookmark-btn.bookmarked {
+            background: var(--warning);
+            border-color: var(--warning);
+            color: white;
+        }
+        
+        .resource-type-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .badge-pdf { background: var(--danger); color: white; }
+        .badge-video { background: var(--secondary); color: white; }
+        .badge-link { background: var(--accent); color: white; }
+        
+        .resource-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+        
+        .resource-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        .resource-description {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .rating-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 2px solid var(--border);
+            margin-bottom: 1rem;
+        }
+        
+        .rating-stars {
+            display: flex;
+            gap: 0.25rem;
+        }
+        
+        .star {
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .star.filled {
+            color: #FFD700;
+        }
+        
+        .star.empty {
+            color: var(--border);
+        }
+        
+        .rating-info {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        .comments-preview {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .comments-preview:hover {
+            background: var(--background);
+        }
+        
+        .resource-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+        
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 2rem;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        
+        /* Comments */
+        .comment {
+            background: var(--background);
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .comment-author {
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .comment-date {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        .comment-text {
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+        
+        /* Notifications Dropdown */
+        .notifications-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            width: 350px;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+            z-index: 100;
+        }
+        
+        .notifications-dropdown.active {
+            display: block;
+        }
+        
+        .notification-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .notification-item:hover {
+            background: var(--background);
+        }
+        
+        .notification-item.unread {
+            background: rgba(78,205,196,0.1);
+        }
+        
+        /* Alert */
+        .alert {
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .alert-success {
+            background: rgba(46,204,113,0.1);
+            color: var(--success);
+            border: 2px solid var(--success);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -280px;
+                z-index: 999;
+                transition: left 0.3s ease;
+            }
+            
+            .sidebar.active {
+                left: 0;
+            }
+            
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .auth-container {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle (Global) -->
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+        <span id="themeIcon">🌙</span>
+    </button>
+    
+    <!-- ========================================
+         AUTH PAGE (Login & Register)
+         ======================================== -->
+    <div class="page active auth-page" id="authPage">
+        <div class="auth-container">
+            <div class="logo">
+                <div class="logo-icon">🎓</div>
+                <h1>Anna University Hub</h1>
+                <p>Your Complete Resource Platform</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="tab active" onclick="switchTab('login')">Login</button>
+                <button class="tab" onclick="switchTab('register')">Register</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form class="auth-form active" id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">Email or Register Number</label>
+                    <input type="text" class="form-input" id="loginIdentifier" 
+                           placeholder="email@example.com or 411821104xxx" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="loginPassword" 
+                           placeholder="Enter your password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <span>🚀</span> Login to Hub
+                </button>
+                
+                <button type="button" class="btn btn-outline" style="margin-top: 1rem;" 
+                        onclick="alert('Password reset feature!\n\nEnter your email to receive reset link.')">
+                    Forgot Password?
+                </button>
+            </form>
+            
+            <!-- Register Form -->
+            <form class="auth-form" id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label class="form-label">Full Name <span class="required">*</span></label>
+                    <input type="text" class="form-input" id="regFullName" 
+                           placeholder="Your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email <span class="required">*</span></label>
+                    <input type="email" class="form-input" id="regEmail" 
+                           placeholder="your.email@gmail.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Regulation <span class="required">*</span></label>
+                    <select class="form-select" id="regRegulation" required>
+                        <option value="">Select Regulation</option>
+                        <option value="2025">2025 Regulation</option>
+                        <option value="2021">2021 Regulation</option>
+                        <option value="2017">2017 Regulation</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Register Number <span class="required">*</span></label>
+                    <input type="text" class="form-input" id="regRegisterNumber" 
+                           placeholder="411821104xxx" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Department <span class="required">*</span></label>
+                    <select class="form-select" id="regDepartment" required>
+                        <option value="">Select Department</option>
+                        <option value="CSE">Computer Science & Engineering</option>
+                        <option value="ECE">Electronics & Communication</option>
+                        <option value="MECH">Mechanical Engineering</option>
+                        <option value="CIVIL">Civil Engineering</option>
+                        <option value="EEE">Electrical & Electronics</option>
+                        <option value="IT">Information Technology</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Year <span class="required">*</span></label>
+                    <select class="form-select" id="regYear" required>
+                        <option value="">Select Year</option>
+                        <option value="1">1st Year</option>
+                        <option value="2">2nd Year</option>
+                        <option value="3">3rd Year</option>
+                        <option value="4">4th Year</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password <span class="required">*</span></label>
+                    <input type="password" class="form-input" id="regPassword" 
+                           placeholder="Create strong password" required>
+                    <p class="helper-text">Use 8+ characters with letters, numbers & symbols</p>
+                </div>
+                
+                <button type="submit" class="btn btn-success">
+                    <span>🎉</span> Create Account
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- ========================================
+         DASHBOARD PAGE
+         ======================================== -->
+    <div class="page dashboard" id="dashboardPage">
+        <div class="sidebar">
+            <div class="dashboard-logo">
+                <div class="dashboard-logo-icon">🎓</div>
+                <h2>Resource Hub</h2>
+            </div>
+            
+            <div class="user-profile">
+                <div class="user-avatar" id="userAvatar">RK</div>
+                <div class="user-info">
+                    <h3 id="userName">Rajesh Kumar</h3>
+                    <p id="userDetails">CSE, 2nd Year</p>
+                </div>
+                <div class="notification-badge" id="notificationBadge" onclick="toggleNotifications()">3</div>
+                
+                <!-- Notifications Dropdown -->
+                <div class="notifications-dropdown" id="notificationsDropdown">
+                    <div class="notification-item unread">
+                        <strong>New Resource Added</strong>
+                        <p style="font-size: 0.9rem; color: var(--text-light); margin-top: 0.25rem;">
+                            "DBMS Notes Unit 3" was uploaded
+                        </p>
+                        <span style="font-size: 0.8rem; color: var(--text-light);">2 hours ago</span>
+                    </div>
+                    <div class="notification-item unread">
+                        <strong>New Comment</strong>
+                        <p style="font-size: 0.9rem; color: var(--text-light); margin-top: 0.25rem;">
+                            Priya commented on your upload
+                        </p>
+                        <span style="font-size: 0.8rem; color: var(--text-light);">5 hours ago</span>
+                    </div>
+                    <div class="notification-item unread">
+                        <strong>Resource Recommended</strong>
+                        <p style="font-size: 0.9rem; color: var(--text-light); margin-top: 0.25rem;">
+                            Check out "OS Process Management"
+                        </p>
+                        <span style="font-size: 0.8rem; color: var(--text-light);">1 day ago</span>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="nav-item active">
+                    <div class="nav-left">
+                        <span class="nav-icon">🏠</span>
+                        <span>Dashboard</span>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-left">
+                        <span class="nav-icon">📚</span>
+                        <span>My Resources</span>
+                    </div>
+                    <span class="nav-badge">8</span>
+                </div>
+                <div class="nav-item" onclick="showBookmarks()">
+                    <div class="nav-left">
+                        <span class="nav-icon">⭐</span>
+                        <span>Bookmarks</span>
+                    </div>
+                    <span class="nav-badge" id="bookmarkCount">0</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-left">
+                        <span class="nav-icon">📤</span>
+                        <span>My Uploads</span>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-left">
+                        <span class="nav-icon">💬</span>
+                        <span>Comments</span>
+                    </div>
+                    <span class="nav-badge">12</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-left">
+                        <span class="nav-icon">👥</span>
+                        <span>Community</span>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-left">
+                        <span class="nav-icon">⚙️</span>
+                        <span>Settings</span>
+                    </div>
+                </div>
+                <div class="nav-item" onclick="logout()" style="color: var(--danger);">
+                    <div class="nav-left">
+                        <span class="nav-icon">🚪</span>
+                        <span>Logout</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        
+        <div class="main-content">
+            <div class="header">
+                <h1 id="welcomeMessage">Welcome back, Student! 👋</h1>
+                <div class="header-actions">
+                    <button class="btn btn-icon btn-outline" onclick="toggleFilters()" title="Advanced Filters">
+                        🔍
+                    </button>
+                    <button class="btn btn-primary" onclick="showToast('📤 Upload feature ready! Upload your PDFs here.')">
+                        <span>📤</span> Upload PDF
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Recommendations -->
+            <div class="recommendations">
+                <h3>🎯 Recommended for You</h3>
+                <div class="recommendation-list">
+                    <div class="recommendation-card">
+                        <strong>Advanced Data Structures</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Based on your recent activity</p>
+                    </div>
+                    <div class="recommendation-card">
+                        <strong>Algorithm Design Patterns</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Popular in CSE 2nd Year</p>
+                    </div>
+                    <div class="recommendation-card">
+                        <strong>DBMS Interview Questions</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Trending this week</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Advanced Filters -->
+            <div class="advanced-filters" id="advancedFilters">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label class="filter-label">Search</label>
+                        <input type="text" class="form-input" id="searchInput" 
+                               placeholder="Search resources..." onkeyup="applyFilters()">
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Subject</label>
+                        <select class="form-select" id="subjectFilter" onchange="applyFilters()">
+                            <option value="all">All Subjects</option>
+                            <option value="data-structures">Data Structures</option>
+                            <option value="algorithms">Algorithms</option>
+                            <option value="dbms">DBMS</option>
+                            <option value="os">Operating Systems</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Type</label>
+                        <select class="form-select" id="typeFilter" onchange="applyFilters()">
+                            <option value="all">All Types</option>
+                            <option value="pdf">PDF</option>
+                            <option value="video">Video</option>
+                            <option value="link">Link</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Rating</label>
+                        <select class="form-select" id="ratingFilter" onchange="applyFilters()">
+                            <option value="all">All Ratings</option>
+                            <option value="4+">4+ Stars</option>
+                            <option value="3+">3+ Stars</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-tags" id="activeTags"></div>
+            </div>
+            
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-value">124</div>
+                    <div class="stat-label">Total Resources</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📤</div>
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">Your Uploads</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-value" id="totalBookmarks">0</div>
+                    <div class="stat-label">Bookmarks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value">342</div>
+                    <div class="stat-label">Contributors</div>
+                </div>
+            </div>
+            
+            <!-- Resources -->
+            <h2 style="margin-bottom: 1.5rem;">Latest Resources</h2>
+            <div class="resources-grid" id="resourcesGrid"></div>
+        </div>
+    </div>
+    
+    <!-- Comments Modal -->
+    <div class="modal" id="commentsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="commentsTitle">Comments</h3>
+                <button class="close-btn" onclick="closeModal('commentsModal')">&times;</button>
+            </div>
+            
+            <div id="commentsList"></div>
+            
+            <div style="margin-top: 1.5rem;">
+                <textarea class="form-textarea" id="newComment" placeholder="Write a comment..."></textarea>
+                <button class="btn btn-primary" onclick="addComment()" style="margin-top: 1rem; width: 100%;">
+                    <span>💬</span> Post Comment
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ========================================
+         JAVASCRIPT
+         ======================================== -->
+    <script>
+        // ========================================
+        // GLOBAL STATE
+        // ========================================
+        
+        let currentPage = 'auth';
+        let currentUser = null;
+        let bookmarks = JSON.parse(localStorage.getItem('bookmarks')) || [];
+        let currentResourceId = null;
+        
+        const resources = [
+            {
+                id: 1,
+                title: "Complete Data Structures Notes",
+                type: "pdf",
+                subject: "data-structures",
+                subjectName: "Data Structures",
+                uploadedBy: "Priya S",
+                date: "2 days ago",
+                rating: 4.5,
+                totalRatings: 24,
+                description: "Comprehensive notes covering arrays, linked lists, stacks, queues, trees, and graphs with examples.",
+                comments: [
+                    { author: "Arjun M", text: "Very helpful notes! Clear explanations.", date: "1 day ago" },
+                    { author: "Divya R", text: "Perfect for exam preparation", date: "2 days ago" }
+                ]
+            },
+            {
+                id: 2,
+                title: "DBMS Normalization Tutorial",
+                type: "video",
+                subject: "dbms",
+                subjectName: "Database Management",
+                uploadedBy: "Tech Academy",
+                date: "5 days ago",
+                rating: 4.8,
+                totalRatings: 45,
+                description: "Step-by-step video explanation of 1NF, 2NF, 3NF, and BCNF with real-world examples.",
+                comments: [
+                    { author: "Rajesh K", text: "Best DBMS tutorial I've watched!", date: "3 days ago" }
+                ]
+            },
+            {
+                id: 3,
+                title: "OS Process Scheduling Algorithms",
+                type: "pdf",
+                subject: "os",
+                subjectName: "Operating Systems",
+                uploadedBy: "Arjun M",
+                date: "1 week ago",
+                rating: 4.3,
+                totalRatings: 18,
+                description: "Detailed notes on FCFS, SJF, Round Robin, and Priority scheduling with diagrams.",
+                comments: []
+            },
+            {
+                id: 4,
+                title: "Algorithm Design Patterns",
+                type: "pdf",
+                subject: "algorithms",
+                subjectName: "Algorithms",
+                uploadedBy: "Sneha P",
+                date: "3 days ago",
+                rating: 4.7,
+                totalRatings: 32,
+                description: "Comprehensive guide to dynamic programming, greedy algorithms, and divide & conquer.",
+                comments: [
+                    { author: "Karthik V", text: "Excellent resource for competitive programming!", date: "2 days ago" }
+                ]
+            }
+        ];
+        
+        // ========================================
+        // THEME TOGGLE
+        // ========================================
+        
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('themeIcon');
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            themeIcon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+            localStorage.setItem('theme', newTheme);
+        }
+        
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.getElementById('themeIcon').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+        
+        // ========================================
+        // PAGE NAVIGATION
+        // ========================================
+        
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            document.getElementById(pageName + 'Page').classList.add('active');
+            currentPage = pageName;
+        }
+        
+        // ========================================
+        // AUTH FUNCTIONS
+        // ========================================
+        
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.tab');
+            const forms = document.querySelectorAll('.auth-form');
+            
+            tabs.forEach(t => t.classList.remove('active'));
+            forms.forEach(f => f.classList.remove('active'));
+            
+            if (tab === 'login') {
+                tabs[0].classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                tabs[1].classList.add('active');
+                document.getElementById('registerForm').classList.add('active');
+            }
+        }
+        
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const identifier = document.getElementById('loginIdentifier').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (identifier && password) {
+                const userData = {
+                    email: identifier,
+                    displayName: identifier.includes('@') ? identifier.split('@')[0] : 'Student',
+                    regulation: '2021',
+                    department: 'CSE',
+                    year: 2
+                };
+                
+                localStorage.setItem('userToken', 'demo-token-' + Date.now());
+                localStorage.setItem('userData', JSON.stringify(userData));
+                currentUser = userData;
+                
+                loadUserProfile();
+                showPage('dashboard');
+                showToast('🎉 Login Successful! Welcome back!');
+            }
+        }
+        
+        function handleRegister(e) {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('regFullName').value;
+            const email = document.getElementById('regEmail').value;
+            const regulation = document.getElementById('regRegulation').value;
+            const registerNumber = document.getElementById('regRegisterNumber').value;
+            const department = document.getElementById('regDepartment').value;
+            const year = document.getElementById('regYear').value;
+            const password = document.getElementById('regPassword').value;
+            
+            if (fullName && email && regulation && registerNumber && department && year && password) {
+                const userData = {
+                    fullName,
+                    email,
+                    displayName: fullName.split(' ')[0],
+                    regulation,
+                    registerNumber,
+                    department,
+                    year
+                };
+                
+                localStorage.setItem('userToken', 'demo-token-' + Date.now());
+                localStorage.setItem('userData', JSON.stringify(userData));
+                currentUser = userData;
+                
+                showToast('✅ Account Created Successfully!');
+                
+                setTimeout(() => {
+                    loadUserProfile();
+                    showPage('dashboard');
+                }, 1500);
+            }
+        }
+        
+        function loadUserProfile() {
+            const userData = JSON.parse(localStorage.getItem('userData'));
+            if (userData) {
+                currentUser = userData;
+                
+                const initials = userData.displayName?.split(' ').map(n => n[0]).join('').toUpperCase() || 'ST';
+                document.getElementById('userAvatar').textContent = initials;
+                document.getElementById('userName').textContent = userData.displayName || userData.fullName;
+                document.getElementById('userDetails').textContent = `${userData.department || 'CSE'}, ${userData.year || '2nd'} Year`;
+                document.getElementById('welcomeMessage').textContent = `Welcome back, ${userData.displayName}! 👋`;
+            }
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('userToken');
+                localStorage.removeItem('userData');
+                currentUser = null;
+                
+                showPage('auth');
+                showToast('👋 Logged out successfully!');
+            }
+        }
+        
+        // ========================================
+        // BOOKMARKS
+        // ========================================
+        
+        function toggleBookmark(resourceId) {
+            const index = bookmarks.indexOf(resourceId);
+            
+            if (index > -1) {
+                bookmarks.splice(index, 1);
+                showToast('❌ Bookmark removed');
+            } else {
+                bookmarks.push(resourceId);
+                showToast('⭐ Added to bookmarks!');
+            }
+            
+            localStorage.setItem('bookmarks', JSON.stringify(bookmarks));
+            updateBookmarkCount();
+            loadResources();
+        }
+        
+        function updateBookmarkCount() {
+            const count = bookmarks.length;
+            document.getElementById('bookmarkCount').textContent = count;
+            document.getElementById('totalBookmarks').textContent = count;
+        }
+        
+        function showBookmarks() {
+            if (bookmarks.length === 0) {
+                showToast('📚 No bookmarks yet! Click ⭐ to bookmark resources.');
+                return;
+            }
+            
+            const bookmarkedResources = resources.filter(r => bookmarks.includes(r.id));
+            displayResources(bookmarkedResources);
+            showToast(`Showing ${bookmarkedResources.length} bookmarked resources`);
+        }
+        
+        // ========================================
+        // COMMENTS
+        // ========================================
+        
+        function openComments(resourceId) {
+            currentResourceId = resourceId;
+            const resource = resources.find(r => r.id === resourceId);
+            
+            if (!resource) return;
+            
+            document.getElementById('commentsTitle').textContent = `Comments - ${resource.title}`;
+            
+            const commentsList = document.getElementById('commentsList');
+            commentsList.innerHTML = resource.comments.length > 0
+                ? resource.comments.map(comment => `
+                    <div class="comment">
+                        <div class="comment-header">
+                            <span class="comment-author">👤 ${comment.author}</span>
+                            <span class="comment-date">${comment.date}</span>
+                        </div>
+                        <div class="comment-text">${comment.text}</div>
+                    </div>
+                `).join('')
+                : '<p style="text-align: center; color: var(--text-light); padding: 2rem;">No comments yet. Be the first to comment!</p>';
+            
+            openModal('commentsModal');
+        }
+        
+        function addComment() {
+            const commentText = document.getElementById('newComment').value.trim();
+            
+            if (!commentText) {
+                showToast('⚠️ Please write a comment first!');
+                return;
+            }
+            
+            const resource = resources.find(r => r.id === currentResourceId);
+            
+            if (resource) {
+                const newComment = {
+                    author: currentUser?.displayName || 'You',
+                    text: commentText,
+                    date: 'Just now'
+                };
+                
+                resource.comments.unshift(newComment);
+                
+                showToast('💬 Comment added successfully!');
+                document.getElementById('newComment').value = '';
+                
+                openComments(currentResourceId);
+                loadResources();
+            }
+        }
+        
+        // ========================================
+        // NOTIFICATIONS
+        // ========================================
+        
+        function toggleNotifications() {
+            const dropdown = document.getElementById('notificationsDropdown');
+            dropdown.classList.toggle('active');
+            document.getElementById('notificationBadge').textContent = '0';
+        }
+        
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('notificationsDropdown');
+            const badge = document.getElementById('notificationBadge');
+            
+            if (!dropdown.contains(e.target) && !badge.contains(e.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+        
+        // ========================================
+        // FILTERS
+        // ========================================
+        
+        function toggleFilters() {
+            const filters = document.getElementById('advancedFilters');
+            filters.classList.toggle('active');
+        }
+        
+        function applyFilters() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const subject = document.getElementById('subjectFilter').value;
+            const type = document.getElementById('typeFilter').value;
+            const rating = document.getElementById('ratingFilter').value;
+            
+            let filtered = resources.filter(resource => {
+                const matchSearch = !search || 
+                    resource.title.toLowerCase().includes(search) ||
+                    resource.description.toLowerCase().includes(search);
+                
+                const matchSubject = subject === 'all' || resource.subject === subject;
+                const matchType = type === 'all' || resource.type === type;
+                const matchRating = rating === 'all' ||
+                    (rating === '4+' && resource.rating >= 4) ||
+                    (rating === '3+' && resource.rating >= 3);
+                
+                return matchSearch && matchSubject && matchType && matchRating;
+            });
+            
+            displayResources(filtered);
+        }
+        
+        // ========================================
+        // RESOURCES
+        // ========================================
+        
+        function loadResources() {
+            displayResources(resources);
+            updateBookmarkCount();
+        }
+        
+        function displayResources(resourcesToShow) {
+            const grid = document.getElementById('resourcesGrid');
+            
+            if (resourcesToShow.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: var(--text-light); grid-column: 1/-1;">No resources found. Try adjusting your filters.</p>';
+                return;
+            }
+            
+            grid.innerHTML = resourcesToShow.map(resource => `
+                <div class="resource-card">
+                    <div class="bookmark-btn ${bookmarks.includes(resource.id) ? 'bookmarked' : ''}" 
+                         onclick="toggleBookmark(${resource.id})" 
+                         title="${bookmarks.includes(resource.id) ? 'Remove bookmark' : 'Add bookmark'}">
+                        ${bookmarks.includes(resource.id) ? '⭐' : '☆'}
+                    </div>
+                    
+                    <span class="resource-type-badge badge-${resource.type}">
+                        ${resource.type === 'pdf' ? '📄 PDF' : resource.type === 'video' ? '📺 VIDEO' : '🔗 LINK'}
+                    </span>
+                    
+                    <h3 class="resource-title">${resource.title}</h3>
+                    
+                    <div class="resource-meta">
+                        <span>📚 ${resource.subjectName}</span>
+                        <span>👤 ${resource.uploadedBy}</span>
+                        <span>📅 ${resource.date}</span>
+                    </div>
+                    
+                    <p class="resource-description">${resource.description}</p>
+                    
+                    <div class="rating-section">
+                        <div class="rating-stars">
+                            ${generateStars(resource.rating, resource.id)}
+                        </div>
+                        <div class="rating-info">
+                            ${resource.rating.toFixed(1)} (${resource.totalRatings})
+                        </div>
+                    </div>
+                    
+                    <div class="comments-preview" onclick="openComments(${resource.id})">
+                        <span style="font-size: 1.2rem;">💬</span>
+                        <span>${resource.comments.length} comments</span>
+                    </div>
+                    
+                    <div class="resource-actions">
+                        <button class="btn btn-primary btn-sm" onclick="showToast('📖 Opening: ${resource.title}')">
+                            <span>👁️</span> View
+                        </button>
+                        <button class="btn btn-secondary btn-sm" onclick="showToast('⬇️ Downloading: ${resource.title}')">
+                            <span>⬇️</span> Download
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function generateStars(rating, resourceId) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                const filled = i <= Math.round(rating);
+                const starClass = filled ? 'star filled' : 'star empty';
+                stars += `<span class="${starClass}" onclick="rateResource(${resourceId}, ${i})">★</span>`;
+            }
+            return stars;
+        }
+        
+        function rateResource(resourceId, rating) {
+            const resource = resources.find(r => r.id === resourceId);
+            if (resource) {
+                resource.rating = rating;
+                showToast(`⭐ Rated ${rating} stars!`);
+                loadResources();
+            }
+        }
+        
+        // ========================================
+        // MODALS
+        // ========================================
+        
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+        
+        window.onclick = function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        };
+        
+        // ========================================
+        // TOAST NOTIFICATIONS
+        // ========================================
+        
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 2rem;
+                right: 2rem;
+                background: var(--card-bg);
+                color: var(--text);
+                padding: 1rem 1.5rem;
+                border-radius: 12px;
+                border: 2px solid var(--accent);
+                box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+                z-index: 10000;
+                animation: slideIn 0.3s ease-out;
+                font-weight: 600;
+                max-width: 350px;
+            `;
+            toast.textContent = message;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+        
+        // ========================================
+        // INITIALIZATION
+        // ========================================
+        
+        window.onload = function() {
+            // Check if user is logged in
+            const token = localStorage.getItem('userToken');
+            const userData = localStorage.getItem('userData');
+            
+            if (token && userData) {
+                currentUser = JSON.parse(userData);
+                loadUserProfile();
+                showPage('dashboard');
+                loadResources();
+            } else {
+                showPage('auth');
+            }
+        };
+    </script>
+</body>
+</html>
